@@ -15,10 +15,15 @@ security: do::security::default do::security::go::default
 
 # Initialise the backend. The endpoint carries the account id, so it comes
 # from the environment rather than the tree; the rest is backend.hcl.
+#
+# tofu computes the encryption block before it opens a backend: without the
+# passphrase it stops on "Unable to compute static value", which names
+# neither the variable to set nor the state.
 init:
     #!/usr/bin/env bash
     set -euo pipefail
     : "${CLOUDFLARE_ACCOUNT_ID:?set CLOUDFLARE_ACCOUNT_ID to the account that owns the state bucket}"
+    : "${TF_VAR_state_passphrase:?set TF_VAR_state_passphrase to the state encryption passphrase}"
     tofu init -input=false -backend-config=backend.hcl \
         -backend-config="endpoints={s3=\"https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com\"}"
 
@@ -47,6 +52,7 @@ plan: init dnsctl
 apply: dnsctl
     #!/usr/bin/env bash
     set -euo pipefail
+    : "${TF_VAR_state_passphrase:?set TF_VAR_state_passphrase to the state encryption passphrase}"
     test -f build/tofu.plan
     tofu apply -input=false -lock-timeout=5m build/tofu.plan
     build/dnsctl apply zones.yaml
