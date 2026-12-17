@@ -29,21 +29,39 @@ init:
 
 # What an apply would change: the Cloudflare plan written to a file, then
 # the DNS and registrar diff. A plan with changes in it is the recipe doing
-# its job, not a failure, so the 2 dnsctl exits with when something would
-# change is accepted here, as tofu plan exits 0 without -detailed-exitcode;
-# run build/dnsctl plan directly to gate on it.
+# its job, not a failure, so the 2 that tofu plan -detailed-exitcode and
+# dnsctl plan exit with when something would change is accepted here;
+# build/changes says true when either did, false when neither, and is what
+# to gate on.
 #
 # The plan takes the state lock. Pull requests plan in parallel, one
 # concurrency group per ref, and Renovate opens siblings together, so two
 # plans meet on the lock routinely; tofu's default is to fail at once on a
 # held lock, so the loser waits instead, well past the longest plan. The
 # apply waits the same way: a push to main can meet a pull request's plan.
-plan: init dnsctl
+#
+# _no-verdict comes first: a plan that fails, in a dependency as in the
+# body, leaves no verdict from the one before.
+plan: _no-verdict init dnsctl
     #!/usr/bin/env bash
     set -euo pipefail
     mkdir -p build
-    tofu plan -input=false -lock-timeout=5m -out=build/tofu.plan
-    build/dnsctl plan zones.yaml || [ $? -eq 2 ]
+    changes=false
+    report() {
+        local status=0
+        "$@" || status=$?
+        case "$status" in
+            0) ;;
+            2) changes=true ;;
+            *) exit "$status" ;;
+        esac
+    }
+    report tofu plan -input=false -lock-timeout=5m -detailed-exitcode -out=build/tofu.plan
+    report build/dnsctl plan zones.yaml
+    echo "$changes" > build/changes
+
+_no-verdict:
+    rm -f build/changes
 
 # Apply takes only the saved Cloudflare plan, never a fresh one, so what
 # was reviewed is what runs; then DNS and the registrar follow the file.

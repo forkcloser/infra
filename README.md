@@ -27,7 +27,7 @@ tag, and the recipes below to limen, leaving this repository its declarations.
 | `backend.hcl` | The backend's bucket, key and R2 flags. The endpoint, which carries the account id, comes from the environment at `just init`. |
 | `sites.tf` | One `static-site` module block per site. |
 | `modules/static-site` | A Cloudflare Pages project pulling a GitHub repository on push, and its custom domain. |
-| `.github/workflows/infra.yaml` | On push to `main`: plan in the `plan` environment, then apply in `production` after the owner's approval. A pull request runs no plan. |
+| `.github/workflows/infra.yaml` | On push to `main`: plan in the `plan` environment, then, when the plan has changes, apply in `production` after the owner's approval. A pull request runs no plan. |
 
 ## Working on it
 
@@ -56,7 +56,9 @@ In the workflow every secret is an environment's, and the repository level holds
 `main` alone and has no reviewer, so the plan is printed as soon as `main` moves. The
 `production` environment holds the write tokens, the creation token, the account id and the
 passphrase; it admits `main` alone and waits for the owner's approval, given with the plan
-job's output in view. Both jobs name the same secrets; the environment decides which value
+job's output in view. A push whose plan is empty, at Cloudflare and in DNS and at the
+registrar, skips the apply job: the skip is there so that a push with nothing to apply
+asks for no approval. Both jobs name the same secrets; the environment decides which value
 a job gets. A pull request runs no plan: GitHub hands a secret a job names to any run in
 the repository's own context, a pull request with a modified workflow included, so a token
 every pull request reads is one any write account prints, whatever its scope. Pull requests
@@ -70,8 +72,11 @@ set to refuse either unencrypted. Locking is the bucket's own conditional write.
 `dnsctl` keeps no state: the file and the two services are compared on every run. Two deSEC
 tokens keep creation apart from routine writes: the creation token is used for one call,
 creating a zone, and nothing else ever carries that right. `dnsctl plan`
-exits 2 when something would change, 0 when nothing would; the `plan` recipe accepts both,
-since a plan with changes in it is the point of running one before an apply. Apply runs in the order the
+exits 2 when something would change, 0 when nothing would, as
+`tofu plan -detailed-exitcode` does; the `plan` recipe accepts both from each, since a
+plan with changes in it is the point of running one before an apply, and writes `true` to
+`build/changes` when either reported a change, `false` when neither did; a plan that
+fails leaves no `build/changes`. Apply runs in the order the
 DNSSEC chain needs: the zone, its record sets, the delegation, and only then the key at the
 registrar, so a resolver never sees a signed delegation to a zone still served unsigned. A
 zone created in a run has its key published in the same run; deSEC returns the keys on
