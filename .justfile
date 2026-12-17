@@ -25,7 +25,8 @@ init:
     : "${CLOUDFLARE_ACCOUNT_ID:?set CLOUDFLARE_ACCOUNT_ID to the account that owns the state bucket}"
     : "${TF_VAR_state_passphrase:?set TF_VAR_state_passphrase to the state encryption passphrase}"
     tofu init -input=false -backend-config=backend.hcl \
-        -backend-config="endpoints={s3=\"https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com\"}"
+        -backend-config="endpoints={s3=\"https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com\"}" \
+        -lockfile=readonly
 
 # What an apply would change: the Cloudflare plan written to a file, then
 # the DNS and registrar diff. A plan with changes in it is the recipe doing
@@ -85,7 +86,7 @@ check: dnsctl
 
 # Validation needs the provider but not the backend or its credentials.
 validate:
-    tofu init -input=false -backend=false
+    tofu init -input=false -backend=false -lockfile=readonly
     tofu validate
 
 fmt:
@@ -95,6 +96,8 @@ fmt-check:
     tofu fmt -check -diff -recursive
 
 # Record provider hashes for every platform CI and a laptop run on, so the
-# lock file verifies the download wherever it happens.
+# lock file verifies the download wherever it happens. Both inits above
+# take -lockfile=readonly: without it an init rewrites the file with what
+# it learns at install, in a lint as in a plan.
 lock:
     tofu providers lock -platform=linux_amd64 -platform=linux_arm64 -platform=darwin_arm64
