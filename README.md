@@ -49,7 +49,7 @@ Plan and apply read every credential from the environment and nothing from the t
 | `DESEC_CREATE_TOKEN` | A deSEC token whose only right is to create domains. Apply reads it when a zone in the file does not exist yet and refuses up front, before writing anything, when it is needed and absent; plan reports the creation without it. |
 | `GANDI_PERSONAL_ACCESS_TOKEN` | A Gandi personal access token on this organisation's domains, nothing else: one that sees them for a plan, one that manages them for an apply. |
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | An R2 token scoped to the state bucket: Object Read only for a plan, which then runs with `-lock=false` since the lock is a write; Object Read & Write for an apply. |
-| `TF_VAR_state_passphrase` | The passphrase the state encryption key derives from. A plan needs it to read the state. |
+| `TF_VAR_state_passphrase` | The passphrase the state encryption key derives from. Every recipe that opens the backend needs it, `just init` included: OpenTofu computes the encryption settings before it opens the backend. `just lint` and `just test` do not. |
 
 In the workflow every secret is an environment's, and the repository level holds none. The
 `plan` environment holds the read-only tokens, the account id and the passphrase; it admits
