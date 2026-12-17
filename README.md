@@ -51,6 +51,21 @@ Plan and apply read every credential from the environment and nothing from the t
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | An R2 token scoped to the state bucket: Object Read only for a plan, which then runs with `-lock=false` since the lock is a write; Object Read & Write for an apply. |
 | `TF_VAR_state_passphrase` | The passphrase the state encryption key derives from. Every recipe that opens the backend needs it, `just init` included: OpenTofu computes the encryption settings before it opens the backend. `just lint` and `just test` do not. |
 
+Both Cloudflare tokens are account API tokens, owned by the account rather than by whoever
+made them; account API tokens verify at `/accounts/<id>/tokens/verify`, never at
+`/user/tokens/verify`, which answers "Invalid API Token" for them:
+
+- The bucket and its token come from the R2 page: **R2 → Create bucket**, named
+  `forkcloser-tofu-state` as `backend.hcl` has it, with no jurisdiction, since a bucket in
+  one answers at another endpoint than the one `just init` passes; then **R2 → Overview →
+  Account Details → API Tokens → Manage → Create Account API token**, scoped to that
+  bucket, which gives the access key id and the secret above. The secret is shown once.
+- `CLOUDFLARE_API_TOKEN` comes from the account's settings, **Account settings → Access
+  management → Account API tokens** (the older dashboard's **Manage account → Account API
+  tokens**), never from the user's own **API tokens** page, which lists only tokens the
+  user owns: Cloudflare Pages Read for `plan`, Cloudflare Pages Edit for `production`,
+  nothing else.
+
 In the workflow every secret is an environment's, and the repository level holds none. The
 `plan` environment holds the read-only tokens, the account id and the passphrase; it admits
 `main` alone and has no reviewer, so the plan is printed as soon as `main` moves. The
