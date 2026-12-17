@@ -3,9 +3,11 @@
 # scope; pull requests verify the tree through ci.yaml. `plan` runs in the
 # `plan` environment with read-only tokens and prints what main changes;
 # `apply` runs in `production`, which waits for the owner's approval, plans
-# again and applies that plan, so what applies is what main holds. Both
-# environments admit main alone, and the secret names are the same in both:
-# the environment decides which value a job gets.
+# again and applies that plan, so what applies is what main holds. When the
+# plan is empty `apply` is skipped: the skip is there so that a push with
+# nothing to apply asks for no approval. Both environments admit main alone,
+# and the secret names are the same in both: the environment decides which
+# value a job gets.
 name: infra
 
 on:
@@ -29,6 +31,8 @@ jobs:
     environment: plan
     permissions:
       contents: read
+    outputs:
+      changes: ${{ steps.plan.outputs.changes }}
     env:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       TF_VAR_cloudflare_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -77,11 +81,17 @@ jobs:
             go-${{ runner.os }}-${{ runner.arch }}-${{ steps.gocache.outputs.version }}-
 
       - name: Plan
+        id: plan
         shell: bash
-        run: just plan
+        run: |
+          just plan
+          echo "changes=$(< build/changes)" >> "$GITHUB_OUTPUT"
 
   apply:
     needs: plan
+    # Skipped on the plan's `false` alone: a verdict that is missing or
+    # anything else asks for the approval rather than dropping an apply.
+    if: needs.plan.outputs.changes != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: production
