@@ -16,8 +16,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/forkcloser/infra/internal/desec"
-	"github.com/forkcloser/infra/internal/gandi"
+	"go.farcloser.world/fragglerock/desec"
+	"go.farcloser.world/fragglerock/gandi"
+
 	"github.com/forkcloser/infra/internal/zones"
 )
 

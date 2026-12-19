@@ -10,7 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/forkcloser/infra/internal/desec"
+	"go.farcloser.world/fragglerock/desec"
+
 	"github.com/forkcloser/infra/internal/reconcile"
 )
 
