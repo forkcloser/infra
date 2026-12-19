@@ -68,3 +68,6 @@ AUDIT.md
 
 # Required by limen (book/mandatory-files.md, ".gitignore").
 /.build
+
+# A deSEC token's secret, as `dnsctl tokens apply --secrets-dir` writes it
+*.token
