@@ -1,0 +1,11 @@
+description: "forkcloser's web infrastructure as code: Cloudflare Pages through OpenTofu, DNS and registrar through dnsctl, one zone file"
+topics:
+  - cloudflare-pages
+  - desec
+  - dns
+  - dnssec
+  - gandi
+  - go
+  - infrastructure-as-code
+  - opentofu
+  - r2
