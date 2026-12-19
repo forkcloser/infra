@@ -17,9 +17,9 @@ import (
 	"github.com/mycophonic/primordium/app/shutdown"
 	"github.com/mycophonic/primordium/fault"
 	"github.com/mycophonic/primordium/network/transporter"
+	"go.farcloser.world/fragglerock/desec"
+	"go.farcloser.world/fragglerock/gandi"
 
-	"github.com/forkcloser/infra/internal/desec"
-	"github.com/forkcloser/infra/internal/gandi"
 	"github.com/forkcloser/infra/internal/reconcile"
 	"github.com/forkcloser/infra/internal/zones"
 )
