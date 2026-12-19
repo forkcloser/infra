@@ -6,8 +6,8 @@
 # again and applies that plan, so what applies is what main holds. When the
 # plan is empty `apply` is skipped: the skip is there so that a push with
 # nothing to apply asks for no approval. Both environments admit main alone,
-# and the secret names are the same in both: the environment decides which
-# value a job gets.
+# and the secret names are the same in both, apply's one more being the deSEC
+# creation token: the environment decides which value a job gets.
 name: infra
 
 on:
@@ -85,7 +85,7 @@ jobs:
         shell: bash
         run: |
           just plan
-          echo "changes=$(< build/changes)" >> "$GITHUB_OUTPUT"
+          echo "changes=$(< "$LIMEN_BUILD/changes")" >> "$GITHUB_OUTPUT"
 
   apply:
     needs: plan
