@@ -9,8 +9,8 @@ github.com/bmatcuk/doublestar/v4 v4.10.3/go.mod h1:xBQ8jztBU6kakFMg+8WGxn0c6z1fT
 github.com/containerd/typeurl/v2 v2.3.0 h1:HZHPhRWo5XMy3QGQoPrUzbW/2ckwjfweHmOwlkIrPAQ=
 github.com/containerd/typeurl/v2 v2.3.0/go.mod h1:Qk+PAdUYArVj41TnGi6rJ+48RF0PkcTc4i/taoBcK0w=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/farcloser/dnsctl v0.0.0-20261219191911-6c30d802ad99 h1:TPwSfuF6NVQhYH2x7PFF6OpaR4/ZS9rVfWL7HR+6pZE=
-github.com/farcloser/dnsctl v0.0.0-20261219191911-6c30d802ad99/go.mod h1:PxToDi57kvQmnV7krai3Azw6w4xoQRm5IsooqeX6lJU=
+github.com/farcloser/dnsctl v0.0.0-20261219193425-86306a3f35e8 h1:srzmtW/5Uy60buASoZ9O6kbSBnp7uS3S6t19rN2rcH8=
+github.com/farcloser/dnsctl v0.0.0-20261219193425-86306a3f35e8/go.mod h1:PxToDi57kvQmnV7krai3Azw6w4xoQRm5IsooqeX6lJU=
 github.com/forkcloser/blake3 v1.1.0 h1:E0tWTfoLiGurJrwvBcrrkiy1iAE80SX4WHx0BSyUOR8=
 github.com/forkcloser/blake3 v1.1.0/go.mod h1:BLJuiWNe+8WVt0HUpv4WA/Dc/QXXg9WvENESubhOuGQ=
 github.com/forkcloser/dot v1.4.0 h1:Dh9KfVxkmxr+7mjfUWNKiGn1Cu87btiG12cGtT9RtRg=
