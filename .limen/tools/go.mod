@@ -17,7 +17,7 @@ require (
 	github.com/alecthomas/kong v1.17.0 // indirect
 	github.com/bmatcuk/doublestar/v4 v4.10.3 // indirect
 	github.com/containerd/typeurl/v2 v2.3.0 // indirect
-	github.com/farcloser/dnsctl v0.0.0-20261223181645-5a5ec2be8d3b // indirect
+	github.com/farcloser/dnsctl v0.0.0-20261224031931-73eacab5f410 // indirect
 	github.com/forkcloser/blake3 v1.1.0 // indirect
 	github.com/forkcloser/dot v1.4.0 // indirect
 	github.com/forkcloser/git-validation v0.1.1 // indirect
@@ -35,8 +35,8 @@ require (
 	github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 // indirect
 	github.com/sabhiram/go-gitignore v0.0.0-20210923224102-525f6e181f06 // indirect
 	github.com/tetratelabs/wazero v1.12.0 // indirect
-	go.farcloser.world/fragglerock v0.0.0-20261223164544-d8cd9b3765e6 // indirect
-	go.farcloser.world/xhttp v0.0.0-20261223070533-e80043457bf7 // indirect
+	go.farcloser.world/fragglerock v0.1.0 // indirect
+	go.farcloser.world/xhttp v0.1.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	go.yaml.in/yaml/v4 v4.0.0 // indirect
 	golang.org/x/crypto v0.58.0 // indirect
