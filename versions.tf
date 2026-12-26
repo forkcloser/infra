@@ -7,7 +7,7 @@
 # to bump.
 language {
   compatible_with {
-    opentofu = "1.13.12"
+    opentofu = "1.13.13"
   }
 }
 
